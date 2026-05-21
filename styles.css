@@ -1,0 +1,2021 @@
+/* styles.css - Nursing Healing Web App "Nurse Azit" */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+
+:root {
+  /* Default Color System: Cozy Medium-Dark Sage Green (similar to first but brighter, more vibrant) */
+  --bg-app: #18221e; /* A lighter, rich dark sage green */
+  --bg-sidebar: #18221e; /* Identical to right window background */
+  --bg-card: #23312c; /* Solid, distinct lighter green for card boxes */
+  --bg-card-hover: #2b3b35;
+  
+  --border-color: rgba(255, 255, 255, 0.12); /* Higher contrast border */
+  --border-color-active: rgba(135, 186, 148, 0.6);
+  
+  --primary-sage: #7ba182; /* Brighter, healing sage green */
+  --primary-sage-glow: rgba(123, 161, 130, 0.25);
+  --light-mint: #9ec1a3;
+  --soft-cream: #f4ebd9;
+  
+  --text-main: #f0f4f1; /* Bright text */
+  --text-muted: #a5b5ab;
+  --text-highlight: #aad576;
+  
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 24px 50px rgba(0, 0, 0, 0.5);
+  
+  /* Status Colors */
+  --color-danger: #ff6b6b;
+  --color-warning: #ffb703;
+  --color-success: #6ab085;
+  --color-info: #4cc9f0;
+  
+  /* Fonts */
+  --font-family: 'Plus Jakarta Sans', 'Noto Sans KR', -apple-system, sans-serif;
+}
+
+/* Light Theme overrides: Cozy Warm Cream */
+body.light-theme {
+  --bg-app: #fcfbf7;
+  --bg-sidebar: #f5f2e9;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --bg-card-hover: rgba(255, 255, 255, 0.95);
+  
+  --border-color: rgba(74, 62, 61, 0.08);
+  --border-color-active: rgba(104, 176, 171, 0.4);
+  
+  --primary-sage: #68b0ab;
+  --primary-sage-glow: rgba(104, 176, 171, 0.2);
+  --light-mint: #8fc0a9;
+  --soft-cream: #faf3dd;
+  
+  --text-main: #4a3e3d;
+  --text-muted: #8e7f7e;
+  --text-highlight: #4a7c59;
+  
+  --shadow-sm: 0 4px 12px rgba(74, 62, 61, 0.04);
+  --shadow-md: 0 12px 24px rgba(74, 62, 61, 0.08);
+  --shadow-lg: 0 20px 40px rgba(74, 62, 61, 0.12);
+  
+  --color-danger: #ff8b94;
+  --color-warning: #ffd3b6;
+  --color-success: #a8e6cf;
+  --color-info: #dcedc1;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* App Container Layout */
+.app-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* Sidebar Styling */
+.sidebar {
+  width: 280px;
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.brand-icon {
+  font-size: 1.8rem;
+  animation: pulse-slow 3s infinite ease-in-out;
+}
+
+.brand-title {
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, var(--light-mint), var(--primary-sage));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex-grow: 1;
+}
+
+.nav-item button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.nav-item button:hover {
+  background-color: var(--bg-card-hover);
+  color: var(--text-main);
+}
+
+.nav-item.active button {
+  background-color: var(--bg-card);
+  border-color: var(--border-color-active);
+  color: var(--text-main);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-item-icon {
+  font-size: 1.2rem;
+}
+
+/* Sidebar Lo-fi Audio Player */
+.audio-player-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1rem;
+  margin-top: auto;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.player-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.player-disk {
+  font-size: 1.5rem;
+  animation: spin 4s linear infinite paused;
+}
+
+.player-disk.playing {
+  animation-play-state: running;
+}
+
+.player-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.track-name {
+  font-weight: 600;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150px;
+}
+
+.track-artist {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.control-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: color 0.2s ease;
+}
+
+.control-btn:hover {
+  color: var(--text-main);
+}
+
+.play-toggle-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--primary-sage);
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  box-shadow: 0 0 10px var(--primary-sage-glow);
+}
+
+.play-toggle-btn:hover {
+  background-color: var(--light-mint);
+  transform: scale(1.05);
+}
+
+/* Settings and Theme Toggle */
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.theme-toggle-btn {
+  background: none;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.5rem 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+  border-color: var(--border-color-active);
+  color: var(--text-main);
+}
+
+/* Main Content Area */
+.main-content {
+  flex-grow: 1;
+  height: 100%;
+  overflow-y: auto;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.tab-view {
+  display: none;
+  height: 100%;
+  animation: fadeIn 0.4s ease;
+}
+
+.tab-view.active {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Screen Headers */
+.view-header {
+  margin-bottom: 2rem;
+}
+
+.view-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.5px;
+}
+
+.view-desc {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* --- TAB 1: CAPPY'S SELF-CARE ROOM --- */
+.self-care-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2.5rem;
+  flex-grow: 1;
+}
+
+/* Cappy Glass Dome container */
+.cappy-dome-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  padding: 2.5rem;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cappy-dome-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
+  border-radius: 24px 24px 0 0;
+  pointer-events: none;
+}
+
+.cappy-energy-bar-container {
+  width: 100%;
+  margin-top: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.energy-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.energy-bar-bg {
+  width: 100%;
+  height: 10px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.energy-bar-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--primary-sage), var(--text-highlight));
+  border-radius: 10px;
+  transition: width 0.5s ease-out;
+  box-shadow: 0 0 10px var(--primary-sage-glow);
+}
+
+/* SVG Cappy Drawing */
+.cappy-sprite-wrapper {
+  width: 160px;
+  height: 200px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+/* Cappy SVG styles & states */
+.cappy-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.2));
+  animation: float 4s ease-in-out infinite;
+}
+
+.cappy-body-top {
+  fill: var(--light-mint);
+  transition: fill 0.5s ease;
+}
+
+.cappy-body-bottom {
+  fill: var(--soft-cream);
+  transition: fill 0.5s ease;
+}
+
+.cappy-face-details {
+  fill: #2d3142;
+  transition: all 0.3s ease;
+}
+
+/* SVG state changes via classes */
+.cappy-svg.state-happy .cappy-face-eye-l {
+  d: path('M 48 74 Q 55 66 62 74');
+  stroke: #2d3142;
+  stroke-width: 3.5;
+  fill: none;
+}
+.cappy-svg.state-happy .cappy-face-eye-r {
+  d: path('M 98 74 Q 105 66 112 74');
+  stroke: #2d3142;
+  stroke-width: 3.5;
+  fill: none;
+}
+
+.cappy-svg.state-happy .cappy-face-mouth {
+  d: path('M 73 83 Q 80 95 87 83');
+  fill: #e63946;
+  stroke: #2d3142;
+  stroke-width: 2.5;
+}
+
+.cappy-svg.state-happy .cappy-pupil-glow {
+  opacity: 0;
+}
+
+/* Sugar lack: melting */
+.cappy-svg.state-melted {
+  transform-origin: bottom center;
+  animation: melt-wiggle 3s ease-in-out infinite;
+}
+
+.cappy-svg.state-melted .cappy-body-bottom {
+  transform: scaleY(0.7) translateY(20px);
+}
+
+/* Foot burn: fire bottom */
+.cappy-svg.state-burn-bottom .cappy-body-bottom {
+  fill: #ff5e62;
+}
+
+/* Bladder fill: yellow, jitter */
+.cappy-svg.state-jitter {
+  animation: jitter-shake 0.15s linear infinite;
+}
+
+.cappy-svg.state-jitter .cappy-body-bottom {
+  fill: #ffe066;
+}
+
+/* Radar warning: sweating */
+.cappy-svg.state-sweating .cappy-face-sweat {
+  display: block;
+  animation: sweat-drip 1.5s linear infinite;
+}
+
+/* Steam cap */
+.cappy-svg.state-steam .cappy-steam-line {
+  display: block;
+  animation: steam-rise 2s ease-in-out infinite;
+}
+
+/* All Checked: Golden Crown */
+.cappy-crown {
+  display: none;
+  position: absolute;
+  top: -10px;
+  font-size: 2.2rem;
+  animation: crown-float 2s ease-in-out infinite;
+}
+
+.cappy-dome-card.all-checked .cappy-crown {
+  display: block;
+}
+
+.cappy-status-bubble {
+  background: var(--bg-sidebar);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: center;
+  max-width: 80%;
+  color: var(--text-main);
+  animation: bubble-up 0.3s ease;
+}
+
+/* Checklist and Controls */
+.self-care-dashboard-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.checklist-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 1.5rem 2rem;
+  box-shadow: var(--shadow-md);
+}
+
+.checklist-title-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.75rem;
+}
+
+.checklist-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.checklist-progress-badge {
+  background-color: var(--primary-sage-glow);
+  color: var(--text-highlight);
+  font-size: 0.85rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-weight: 600;
+  border: 1px solid var(--border-color-active);
+}
+
+.checklist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.checklist-item:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--border-color-active);
+}
+
+.checklist-item.checked {
+  background-color: rgba(107, 143, 113, 0.08);
+  border-color: var(--border-color-active);
+}
+
+.checklist-item-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.checklist-icon-box {
+  font-size: 1.25rem;
+}
+
+.checklist-desc {
+  display: flex;
+  flex-direction: column;
+}
+
+.checklist-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.checklist-detail {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.checkbox-visual {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 2px solid var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  color: transparent;
+  transition: all 0.2s ease;
+}
+
+.checklist-item.checked .checkbox-visual {
+  background-color: var(--primary-sage);
+  border-color: var(--primary-sage);
+  color: white;
+}
+
+/* Prescription generator Card */
+.prescription-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 1.5rem 2rem;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: relative;
+}
+
+.presc-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.presc-label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+.slider-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.range-slider {
+  flex-grow: 1;
+  accent-color: var(--primary-sage);
+  cursor: pointer;
+}
+
+.slider-value-badge {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-highlight);
+  min-width: 25px;
+}
+
+.presc-input {
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  resize: none;
+}
+
+.presc-input:focus {
+  outline: none;
+  border-color: var(--primary-sage);
+}
+
+.presc-btn {
+  width: 100%;
+  background-color: var(--primary-sage);
+  color: white;
+  border: none;
+  padding: 0.85rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 10px var(--primary-sage-glow);
+  transition: all 0.2s ease;
+}
+
+.presc-btn:hover {
+  background-color: var(--light-mint);
+  transform: translateY(-2px);
+}
+
+/* Printed Receipt Prescription Slip */
+.printed-prescription-container {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.printed-prescription-container.printed {
+  max-height: 500px;
+}
+
+.receipt-slip {
+  background-color: #faf9f6;
+  color: #212529;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 1.5rem;
+  font-family: 'Courier New', Courier, monospace;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  margin-top: 1rem;
+  animation: slide-printer 1s ease-out;
+}
+
+.receipt-slip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background-image: linear-gradient(135deg, transparent 50%, #faf9f6 50%), linear-gradient(225deg, transparent 50%, #faf9f6 50%);
+  background-size: 10px 12px;
+  background-position: left bottom;
+}
+
+.receipt-header {
+  text-align: center;
+  border-bottom: 2px dashed #868e96;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.receipt-logo {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.receipt-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.receipt-meta {
+  font-size: 0.75rem;
+  color: #495057;
+  text-align: left;
+  line-height: 1.4;
+}
+
+.receipt-body {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  border-bottom: 2px dashed #868e96;
+  padding-bottom: 1rem;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+.receipt-val-highlight {
+  font-weight: 700;
+  color: #e63946;
+}
+
+.receipt-rx-label {
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.receipt-prescription-text {
+  background: #e9ecef;
+  padding: 0.75rem;
+  border-radius: 4px;
+  font-weight: 600;
+  border-left: 4px solid #495057;
+  margin-top: 0.5rem;
+  font-family: inherit;
+}
+
+.receipt-footer {
+  text-align: center;
+  font-size: 0.75rem;
+  color: #868e96;
+  margin-top: 0.5rem;
+}
+
+/* --- TAB 2: MEME LAB --- */
+.meme-lab-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  flex-grow: 1;
+}
+
+.meme-tabs-container {
+  display: flex;
+  border-bottom: 1px solid var(--border-color);
+  gap: 1.5rem;
+}
+
+.meme-tab-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.75rem 0.25rem;
+  cursor: pointer;
+  position: relative;
+}
+
+.meme-tab-btn.active {
+  color: var(--text-main);
+}
+
+.meme-tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--primary-sage);
+}
+
+.meme-tab-content {
+  display: none;
+}
+
+.meme-tab-content.active {
+  display: block;
+}
+
+/* Meme Archive / Search */
+.meme-search-box {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  margin-bottom: 1.5rem;
+}
+
+.meme-search-input {
+  width: 100%;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 0.85rem 1.25rem 0.85rem 2.75rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.meme-search-input:focus {
+  outline: none;
+  border-color: var(--primary-sage);
+}
+
+.meme-search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.meme-tag-container {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.meme-tag-pill {
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all 0.2s ease;
+}
+
+.meme-tag-pill:hover {
+  background-color: var(--bg-card-hover);
+  color: var(--text-main);
+}
+
+.meme-tag-pill.active {
+  background-color: var(--primary-sage-glow);
+  border-color: var(--primary-sage);
+  color: var(--text-highlight);
+}
+
+/* Meme Grid layout */
+.meme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.meme-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.meme-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-color-active);
+}
+
+.meme-img-box {
+  width: 100%;
+  height: 220px;
+  background: linear-gradient(135deg, rgba(30, 46, 39, 0.3) 0%, rgba(22, 33, 28, 0.6) 100%);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow: hidden;
+}
+
+.meme-card-canvas-mock {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0.5rem;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.meme-text-top,
+.meme-text-bottom {
+  color: white;
+  font-weight: 800;
+  font-size: 1.15rem;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, -1px 0 0 #000, 1px 0 0 #000, 0 -1px 0 #000, 0 1px 0 #000;
+  width: 100%;
+  pointer-events: none;
+  font-family: 'Impact', 'Noto Sans KR', sans-serif;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+}
+
+.meme-card-info {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex-grow: 1;
+}
+
+.meme-card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.meme-card-tags {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.meme-card-tag {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.meme-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: auto;
+  border-top: 1px solid var(--border-color);
+  padding-top: 0.75rem;
+}
+
+.meme-card-btn {
+  background: none;
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  border-radius: 8px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.meme-card-btn:hover {
+  border-color: var(--border-color-active);
+  color: var(--text-main);
+}
+
+/* Meme Maker Tool Layout */
+.meme-generator-container {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2.5rem;
+}
+
+.meme-generator-left {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.meme-canvas-wrapper {
+  width: 100%;
+  max-width: 450px;
+  height: 450px;
+  background-color: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0 auto;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-color);
+}
+
+.meme-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.meme-generator-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.template-selector-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+}
+
+.template-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.template-thumbnail {
+  border-radius: 8px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  overflow: hidden;
+  aspect-ratio: 1;
+  background-size: cover;
+  background-position: center;
+  transition: border-color 0.2s ease;
+}
+
+.template-thumbnail:hover {
+  border-color: var(--border-color-active);
+}
+
+.template-thumbnail.selected {
+  border-color: var(--primary-sage);
+  box-shadow: 0 0 8px var(--primary-sage-glow);
+}
+
+.generator-input-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 1.5rem 2rem;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.generator-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.generator-label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.generator-input {
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+}
+
+.generator-input:focus {
+  outline: none;
+  border-color: var(--primary-sage);
+}
+
+/* --- TAB 3: EKG VITAL READER --- */
+.ekg-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2.5rem;
+  flex-grow: 1;
+}
+
+.ekg-console-card {
+  background-color: #0b0f0d;
+  border: 2px solid #1a2c22;
+  border-radius: 24px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.9), var(--shadow-lg);
+  position: relative;
+}
+
+/* Neon monitor grid screen */
+.ekg-monitor-screen {
+  background-color: #040806;
+  border-radius: 16px;
+  height: 280px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #14221a;
+  box-shadow: inset 0 0 20px rgba(0, 255, 0, 0.05);
+  margin-bottom: 1.5rem;
+}
+
+.ekg-grid-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(rgba(0, 255, 100, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 100, 0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+
+.ekg-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Floating overlay inside screen */
+.monitor-vitals-overlay {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.vital-readout {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.vital-num-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #00ff66;
+  letter-spacing: 1px;
+}
+
+.vital-num {
+  font-family: 'Courier New', monospace;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #00ff66;
+  line-height: 1;
+  text-shadow: 0 0 10px rgba(0, 255, 100, 0.6);
+  animation: heart-flash 1s infinite alternate;
+}
+
+.ekg-status-text {
+  position: absolute;
+  bottom: 1rem;
+  left: 1.5rem;
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+  color: #00ff66;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 5px rgba(0, 255, 100, 0.4);
+}
+
+/* Scanner pad button */
+.ekg-scanner-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  flex-grow: 1;
+}
+
+.scanner-pad-btn {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #203a2b 0%, #0d1a12 100%);
+  border: 4px solid #142e1f;
+  color: #00ff66;
+  font-size: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  box-shadow: 0 0 20px rgba(0, 255, 100, 0.1);
+  position: relative;
+  transition: all 0.3s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.scanner-pad-btn::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  right: -8px;
+  bottom: -8px;
+  border-radius: 50%;
+  border: 2px dashed rgba(0, 255, 100, 0.3);
+  animation: spin 15s linear infinite;
+}
+
+.scanner-pad-btn:active,
+.scanner-pad-btn.scanning {
+  transform: scale(0.95);
+  background: radial-gradient(circle, #306646 0%, #142e1f 100%);
+  border-color: #00ff66;
+  box-shadow: 0 0 35px rgba(0, 255, 100, 0.4);
+}
+
+.scanner-pad-btn:active::before,
+.scanner-pad-btn.scanning::before {
+  border-color: #00ff66;
+  animation-duration: 4s;
+}
+
+.scanner-pad-label {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* EKG Result slip printer */
+.ekg-result-side {
+  display: flex;
+  flex-direction: column;
+}
+
+.ekg-result-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex-grow: 1;
+  text-align: center;
+  position: relative;
+}
+
+.ekg-placeholder-icon {
+  font-size: 4rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  opacity: 0.5;
+  animation: pulse-slow 3s infinite ease-in-out;
+}
+
+.ekg-instruction-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.ekg-instruction-text {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  max-width: 80%;
+}
+
+/* Diagnosed Medical prescription slip */
+.medical-report-slip {
+  background-color: #ffffff;
+  color: #333333;
+  width: 100%;
+  border-radius: 12px;
+  border-top: 10px solid var(--primary-sage);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+  text-align: left;
+  animation: slide-up-fade 0.5s ease-out;
+}
+
+.medical-report-header {
+  border-bottom: 2px solid #eaeaea;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.medical-report-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #24332c;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.medical-report-stamp {
+  font-size: 0.65rem;
+  border: 2px solid var(--primary-sage);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  color: var(--primary-sage);
+  font-weight: 800;
+  transform: rotate(-10deg);
+}
+
+.medical-report-meta {
+  font-size: 0.75rem;
+  color: #777777;
+  margin-top: 0.4rem;
+  line-height: 1.4;
+}
+
+.medical-report-body {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.report-detail-row {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed #f0f0f0;
+  padding-bottom: 0.3rem;
+}
+
+.report-rhythm-badge {
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+}
+
+.report-rhythm-badge.normal {
+  background-color: rgba(82, 183, 136, 0.15);
+  color: #52b788;
+}
+
+.report-rhythm-badge.danger {
+  background-color: rgba(230, 57, 70, 0.15);
+  color: #e63946;
+}
+
+.report-rhythm-badge.warning {
+  background-color: rgba(255, 183, 3, 0.15);
+  color: #f7a000;
+}
+
+.report-rhythm-badge.info {
+  background-color: rgba(76, 201, 240, 0.15);
+  color: #0077b6;
+}
+
+.rx-prescription-box {
+  background-color: #f7f9f8;
+  border-left: 4px solid var(--primary-sage);
+  padding: 0.85rem;
+  border-radius: 0 8px 8px 0;
+  font-weight: 600;
+  color: #3e5349;
+}
+
+.rx-prescription-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary-sage);
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+}
+
+.rx-prescription-desc {
+  font-size: 0.85rem;
+}
+
+.medical-report-footer {
+  text-align: center;
+  font-size: 0.7rem;
+  color: #999999;
+  border-top: 1px solid #eaeaea;
+  padding-top: 0.75rem;
+}
+
+.report-reset-btn {
+  margin-top: 1rem;
+  background: none;
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.report-reset-btn:hover {
+  border-color: var(--border-color-active);
+  color: var(--text-main);
+}
+
+/* --- TAB 4: BAMBOO FOREST --- */
+.bamboo-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  gap: 2.5rem;
+  flex-grow: 1;
+}
+
+.bamboo-post-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 1.5rem 2rem;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-self: start;
+}
+
+.bamboo-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bamboo-label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.bamboo-input {
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+}
+
+.bamboo-input:focus {
+  outline: none;
+  border-color: var(--primary-sage);
+}
+
+.bamboo-textarea {
+  resize: none;
+  min-height: 120px;
+}
+
+.bamboo-tag-select-container {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.bamboo-tag-choice {
+  border: 1px solid var(--border-color);
+  background: none;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.bamboo-tag-choice:hover {
+  border-color: var(--border-color-active);
+  color: var(--text-main);
+}
+
+.bamboo-tag-choice.selected {
+  background-color: var(--primary-sage-glow);
+  border-color: var(--primary-sage);
+  color: var(--text-highlight);
+}
+
+.bamboo-submit-btn {
+  width: 100%;
+  background-color: var(--primary-sage);
+  color: white;
+  border: none;
+  padding: 0.85rem;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 10px var(--primary-sage-glow);
+}
+
+.bamboo-submit-btn:hover {
+  background-color: var(--light-mint);
+  transform: translateY(-2px);
+}
+
+/* Bamboo Feed list styling */
+.bamboo-feed-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.bamboo-board-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  overflow-y: auto;
+  max-height: 600px;
+  padding-right: 0.5rem;
+}
+
+/* Sticky note style cards */
+.sticky-note-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-left: 5px solid var(--primary-sage);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  animation: slide-up-fade 0.4s ease-out;
+  position: relative;
+}
+
+.sticky-note-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sticky-note-author {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-main);
+}
+
+.sticky-note-time {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.sticky-note-content {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  color: var(--text-main);
+}
+
+.sticky-note-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 0.75rem;
+}
+
+.sticky-note-tag-badge {
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+}
+
+.sticky-note-like-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.2s ease;
+}
+
+.sticky-note-like-btn:hover {
+  color: var(--color-danger);
+}
+
+.sticky-note-like-btn.liked {
+  color: var(--color-danger);
+  font-weight: bold;
+}
+
+.sticky-note-like-icon {
+  font-size: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.sticky-note-like-btn:active .sticky-note-like-icon {
+  transform: scale(1.4);
+}
+
+/* Floating heart effect when liked */
+.floating-heart {
+  position: absolute;
+  color: var(--color-danger);
+  font-size: 1.5rem;
+  pointer-events: none;
+  animation: heart-float-away 0.8s ease-out forwards;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+body.light-theme ::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme ::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 0, 0, 0.15);
+}
+
+/* KEYFRAME ANIMATIONS */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes crown-float {
+  0% { transform: translateY(0px) rotate(-5deg); }
+  50% { transform: translateY(-5px) rotate(5deg); }
+  100% { transform: translateY(0px) rotate(-5deg); }
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+@keyframes heart-flash {
+  0% { opacity: 0.8; }
+  100% { opacity: 1; text-shadow: 0 0 15px rgba(0, 255, 100, 0.8); }
+}
+
+@keyframes slide-printer {
+  0% { transform: translateY(-30px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slide-up-fade {
+  from { transform: translateY(15px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes melt-wiggle {
+  0%, 100% { transform: scaleY(0.9) scaleX(1.05); }
+  50% { transform: scaleY(0.8) scaleX(1.1) translateY(8px); }
+}
+
+@keyframes jitter-shake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(-2px, 1px) rotate(-1deg); }
+  40% { transform: translate(1px, -1px) rotate(1deg); }
+  60% { transform: translate(-1px, 1px) rotate(0deg); }
+  80% { transform: translate(2px, -1px) rotate(-1deg); }
+}
+
+@keyframes sweat-drip {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 1; }
+  80% { opacity: 0; }
+  100% { transform: translateY(12px); opacity: 0; }
+}
+
+@keyframes steam-rise {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  20% { opacity: 0.7; }
+  80% { opacity: 0; }
+  100% { transform: translateY(-20px) scale(1.2); opacity: 0; }
+}
+
+@keyframes heart-float-away {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-60px) scale(0.6); opacity: 0; }
+}
+
+/* Responsive Media Queries */
+@media (max-width: 1024px) {
+  body {
+    flex-direction: column;
+    overflow-y: auto;
+    height: auto;
+  }
+  
+  .app-container {
+    flex-direction: column;
+    height: auto;
+  }
+  
+  .sidebar {
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    padding: 1.5rem;
+  }
+  
+  .nav-menu {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .nav-item button {
+    white-space: nowrap;
+  }
+  
+  .audio-player-card {
+    display: none;
+  }
+  
+  .main-content {
+    padding: 1.5rem;
+    height: auto;
+  }
+  
+  .self-care-layout,
+  .ekg-layout,
+  .bamboo-layout,
+  .meme-generator-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- RETRO ANALOG STYLE OVERRIDES --- */
+
+/* 1. Global Monospace/Typewriter font override */
+body, button, input, textarea, select {
+  font-family: 'Courier New', Courier, 'Noto Sans KR', monospace !important;
+}
+
+/* 2. Global CRT Monitor Overlay (Scanlines and subtle glow) */
+body::before {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.08) 50%), 
+              linear-gradient(90deg, rgba(255, 0, 0, 0.01), rgba(0, 255, 0, 0.005), rgba(0, 0, 255, 0.01));
+  z-index: 999999;
+  background-size: 100% 3px, 6px 100%;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+/* Add a very subtle screen flicker animation */
+@keyframes crt-flicker {
+  0% { opacity: 0.985; }
+  50% { opacity: 0.995; }
+  100% { opacity: 0.985; }
+}
+
+body {
+  animation: crt-flicker 0.15s infinite;
+}
+
+/* 3. Blueprint/Graph Paper Dot Grid background for main-content */
+.main-content {
+  background-image: radial-gradient(rgba(123, 161, 130, 0.08) 1.5px, transparent 1.5px) !important;
+  background-size: 18px 18px !important;
+}
+body.light-theme .main-content {
+  background-image: radial-gradient(rgba(74, 62, 61, 0.05) 1.5px, transparent 1.5px) !important;
+}
+
+/* 4. Retro Beveled Cards with Double Borders & Dotted Lines */
+.cappy-dome-card, 
+.checklist-card, 
+.prescription-card, 
+.audio-player-card,
+.ekg-console-card, 
+.vital-history-card, 
+.bamboo-composer-card, 
+.bamboo-post-card, 
+.meme-card, 
+.meme-generator-left,
+.meme-generator-right {
+  border: 3px double var(--border-color) !important;
+  border-radius: 6px !important;
+  box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.35) !important;
+  background-color: var(--bg-card) !important;
+}
+
+body.light-theme .cappy-dome-card, 
+body.light-theme .checklist-card, 
+body.light-theme .prescription-card, 
+body.light-theme .audio-player-card,
+body.light-theme .vital-history-card, 
+body.light-theme .bamboo-composer-card, 
+body.light-theme .bamboo-post-card, 
+body.light-theme .meme-card, 
+body.light-theme .meme-generator-left,
+body.light-theme .meme-generator-right {
+  box-shadow: 4px 4px 0px rgba(74, 62, 61, 0.15) !important;
+}
+
+/* 5. Tactile chunky physical buttons ( depress when clicked ) */
+.nav-item button,
+.presc-btn,
+.bamboo-submit-btn,
+.player-btn,
+.theme-toggle-btn,
+.meme-card-btn,
+.meme-tab-btn,
+.ekg-scanner-area,
+.meme-gen-btn,
+.control-btn,
+.play-toggle-btn {
+  border: 2px solid var(--text-main) !important;
+  border-radius: 4px !important;
+  background-color: var(--bg-app) !important;
+  color: var(--text-main) !important;
+  box-shadow: 4px 4px 0px var(--text-main) !important;
+  font-weight: 700 !important;
+  transition: transform 0.05s ease, box-shadow 0.05s ease !important;
+  cursor: pointer;
+}
+
+.nav-item.active button {
+  background-color: var(--primary-sage) !important;
+  color: var(--bg-app) !important;
+  border: 2px solid var(--text-main) !important;
+  box-shadow: 2px 2px 0px var(--text-main) !important;
+}
+
+.nav-item button:hover,
+.presc-btn:hover,
+.bamboo-submit-btn:hover,
+.player-btn:hover,
+.theme-toggle-btn:hover,
+.meme-card-btn:hover,
+.control-btn:hover,
+.play-toggle-btn:hover {
+  background-color: var(--bg-card-hover) !important;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px var(--text-main) !important;
+}
+
+.nav-item button:active,
+.presc-btn:active,
+.bamboo-submit-btn:active,
+.player-btn:active,
+.theme-toggle-btn:active,
+.meme-card-btn:active,
+.control-btn:active,
+.play-toggle-btn:active {
+  transform: translate(3px, 3px) !important;
+  box-shadow: 1px 1px 0px var(--text-main) !important;
+}
+
+/* 6. Stylized inputs like old computer command line entries */
+.presc-input, 
+.bamboo-input,
+.bamboo-textarea,
+.meme-input {
+  border: 2px solid var(--border-color) !important;
+  border-radius: 4px !important;
+  background-color: rgba(0, 0, 0, 0.2) !important;
+  color: var(--text-main) !important;
+  font-family: inherit !important;
+}
+.presc-input:focus, 
+.bamboo-input:focus,
+.bamboo-textarea:focus,
+.meme-input:focus {
+  border-color: var(--primary-sage) !important;
+  background-color: rgba(0, 0, 0, 0.3) !important;
+}
+
+/* 7. Checklist items vintage ticket design */
+.checklist-item {
+  border-radius: 4px !important;
+  border: 1px dashed var(--border-color) !important;
+  background-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+.checklist-item:hover {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+.checkbox-visual {
+  border-radius: 2px !important;
+  border: 2px solid var(--text-main) !important;
+}
+
+/* 8. Retro EKG grid and green tint */
+.ekg-console-card {
+  border: 3px double #00ff66 !important;
+  box-shadow: 6px 6px 0px rgba(0, 255, 100, 0.15) !important;
+}
+
+.ekg-monitor-screen {
+  border: 2px solid #00ff66 !important;
+  border-radius: 6px !important;
+}

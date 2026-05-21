@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🩺 널스 아지트 | 간호학생 찐-생존 힐링 아지트</title>
+  <meta name="description" content="실습과 과제에 지친 간호학생들을 위한 200% 공감 유머와 자가간호(Self-Care) 힐링 플랫폼">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- 📂 SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <span class="brand-icon">🩺</span>
+          <h1 class="brand-title">널스 아지트</h1>
+        </div>
+        
+        <nav>
+          <ul class="nav-menu">
+            <li class="nav-item active" data-tab="home">
+              <button>
+                <span class="nav-item-icon">🏠</span>
+                <span>캡이의 힐링방</span>
+              </button>
+            </li>
+            <li class="nav-item" data-tab="meme">
+              <button>
+                <span class="nav-item-icon">🗂️</span>
+                <span>간호 밈 연구소</span>
+              </button>
+            </li>
+            <li class="nav-item" data-tab="ekg">
+              <button>
+                <span class="nav-item-icon">📊</span>
+                <span>EKG 바이탈 점괘</span>
+              </button>
+            </li>
+            <li class="nav-item" data-tab="bamboo">
+              <button>
+                <span class="nav-item-icon">💬</span>
+                <span>익명 대나무숲</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      
+      <!-- Lofi Player Widget -->
+      <div class="audio-player-card">
+        <div class="player-info">
+          <div class="player-disk" id="player-disk">📼</div>
+          <div class="player-details">
+            <span class="track-name" id="track-name">Coffee & Stethoscope</span>
+            <span class="track-artist" id="track-artist">Lo-Fi Healing</span>
+          </div>
+        </div>
+        <div class="player-controls">
+          <button class="control-btn" id="prev-track-btn">⏮</button>
+          <button class="play-toggle-btn" id="play-toggle-btn">
+            <span id="play-icon">▶</span>
+          </button>
+          <button class="control-btn" id="next-track-btn">⏭</button>
+        </div>
+      </div>
+      
+      <!-- Footer Actions -->
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle-btn">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-text">라이트 모드</span>
+        </button>
+      </div>
+    </aside>
+    
+    <!-- 💻 MAIN CONTENT DISPLAY AREA -->
+    <main class="main-content">
+      
+      <!-- ================= TAB 1: HOME (CAPPY'S SELF-CARE ROOM) ================= -->
+      <section class="tab-view active" id="home-view">
+        <div class="view-header">
+          <h2 class="view-title">💊 캡이의 찐-실습 자가간호</h2>
+          <p class="view-desc">타인을 케어하기 전, 먼저 나 자신을 돌보아 알약 요정 캡이를 건강하게 피워보세요.</p>
+        </div>
+        
+        <div class="self-care-layout">
+          <!-- Left: Cappy sprite inside Glass Dome -->
+          <div class="cappy-dome-card" id="cappy-dome-card">
+            <!-- Floating Crown for All checked -->
+            <span class="cappy-crown">👑</span>
+            
+            <div class="cappy-sprite-wrapper">
+              <svg class="cappy-svg" id="cappy-svg" viewBox="0 0 160 200">
+                <!-- Steam line overlay (Unchecked Rants) -->
+                <path class="cappy-steam-line" d="M 65 15 Q 60 5 65 -5 M 80 12 Q 75 2 80 -8 M 95 15 Q 90 5 95 -5" 
+                      fill="none" stroke="#e8ece9" stroke-width="2.5" stroke-linecap="round" style="display: none;" />
+                
+                <!-- Sweat drip overlay (Unchecked Radar) -->
+                <path class="cappy-face-sweat" d="M 122 66 Q 125 76 122 81 Q 117 79 122 66 Z" 
+                      fill="#4cc9f0" style="display: none;" />
+
+                <!-- Cute Stubby Feet/Legs (drawn behind body) -->
+                <ellipse cx="50" cy="148" rx="14" ry="8" fill="var(--soft-cream)" stroke="#2d3142" stroke-width="3" />
+                <ellipse cx="110" cy="148" rx="14" ry="8" fill="var(--soft-cream)" stroke="#2d3142" stroke-width="3" />
+
+                <!-- Cute Chubby Arms (drawn behind body) -->
+                <path d="M 28 102 C 12 102 12 116 28 116" fill="var(--light-mint)" stroke="#2d3142" stroke-width="3" stroke-linecap="round" />
+                <path d="M 132 102 C 148 102 148 116 132 116" fill="var(--light-mint)" stroke="#2d3142" stroke-width="3" stroke-linecap="round" />
+
+
+
+                <!-- Chubby Capsule Body Top (Mint) -->
+                <path class="cappy-body-top" d="M 30 100 L 30 65 A 50 50 0 0 1 130 65 L 130 100 Z" stroke="#2d3142" stroke-width="3" />
+                
+                <!-- Chubby Capsule Body Bottom (White/Cream) -->
+                <path class="cappy-body-bottom" d="M 30 100 L 130 100 L 130 125 A 50 50 0 0 1 30 125 Z" stroke="#2d3142" stroke-width="3" />
+                
+                <!-- Face details -->
+                <!-- Big Sparkly Left Eye -->
+                <path class="cappy-face-eye-l" d="M 51 74 A 7 7 0 1 1 65 74 A 7 7 0 1 1 51 74" fill="#2d3142" />
+                <circle class="cappy-pupil-glow" cx="54" cy="71" r="2.5" fill="#ffffff" />
+                
+                <!-- Big Sparkly Right Eye -->
+                <path class="cappy-face-eye-r" d="M 95 74 A 7 7 0 1 1 109 74 A 7 7 0 1 1 95 74" fill="#2d3142" />
+                <circle class="cappy-pupil-glow" cx="98" cy="71" r="2.5" fill="#ffffff" />
+                
+                <!-- Cute Cat-like Wavy Mouth (ო) -->
+                <path class="cappy-face-mouth" d="M 74 82 Q 77 85 80 82 Q 83 85 86 82" stroke="#2d3142" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                
+                <!-- Oversized Soft Blush Cheeks -->
+                <ellipse cx="44" cy="80" rx="9" ry="5" fill="#ffb7b2" opacity="0.85" />
+                <ellipse cx="116" cy="80" rx="9" ry="5" fill="#ffb7b2" opacity="0.85" />
+
+                <!-- Nurse Cap (on top, rendered last) -->
+                <g transform="translate(80, 42) rotate(-10) translate(-80, -42)">
+                  <!-- Cap brim (white band) -->
+                  <rect x="52" y="40" width="56" height="8" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="2" />
+                  <!-- Cap top -->
+                  <path d="M 58 40 L 62 18 L 98 18 L 102 40 Z" fill="#ffffff" stroke="#2d3142" stroke-width="2" stroke-linejoin="round" />
+                  <!-- Red cross -->
+                  <path d="M 80 24 L 80 36 M 74 30 L 86 30" fill="none" stroke="#e63946" stroke-width="3" stroke-linecap="round" />
+                </g>
+              </svg>
+            </div>
+            
+            <div class="cappy-status-bubble" id="cappy-status-text">
+              스텟 대기 중...
+            </div>
+            
+            <div class="cappy-energy-bar-container">
+              <div class="energy-label">
+                <span>나의 자가간호 충전율</span>
+                <span id="energy-value">0%</span>
+              </div>
+              <div class="energy-bar-bg">
+                <div class="energy-bar-fill" id="energy-fill"></div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Right: Checklist & Prescription printer -->
+          <div class="self-care-dashboard-right">
+            <!-- Checklist Card -->
+            <div class="checklist-card">
+              <div class="checklist-title-bar">
+                <h3 class="checklist-title">🦶 실습 생존 자가간호 수칙</h3>
+                <span class="checklist-progress-badge">생존 점검</span>
+              </div>
+              
+              <div class="checklist-list">
+                <!-- 1. Foot care -->
+                <div class="checklist-item" data-type="foot">
+                  <div class="checklist-item-left">
+                    <span class="checklist-icon-box">🦶</span>
+                    <div class="checklist-desc">
+                      <span class="checklist-name">발바닥 불바다 진화 작업</span>
+                      <span class="checklist-detail">9시간 서 있은 발 족욕/L자다리/패치 부착 완료?</span>
+                    </div>
+                  </div>
+                  <div class="checkbox-visual">✓</div>
+                </div>
+                <!-- 2. Sugar supply -->
+                <div class="checklist-item" data-type="sugar">
+                  <div class="checklist-item-left">
+                    <span class="checklist-icon-box">🍬</span>
+                    <div class="checklist-desc">
+                      <span class="checklist-name">주머니 속 비상 포도당 수혈</span>
+                      <span class="checklist-detail">회진 중 식은땀 방지용 사탕/초콜릿 섭취 완료?</span>
+                    </div>
+                  </div>
+                  <div class="checkbox-visual">✓</div>
+                </div>
+                <!-- 3. Bladder care -->
+                <div class="checklist-item" data-type="bladder">
+                  <div class="checklist-item-left">
+                    <span class="checklist-icon-box">🚽</span>
+                    <div class="checklist-desc">
+                      <span class="checklist-name">방광 해방 완료</span>
+                      <span class="checklist-detail">실습 눈치 보느라 참지 않고 화장실 1회 이상 완수?</span>
+                    </div>
+                  </div>
+                  <div class="checkbox-visual">✓</div>
+                </div>
+                <!-- 4. Radar dodge -->
+                <div class="checklist-item" data-type="radar">
+                  <div class="checklist-item-left">
+                    <span class="checklist-icon-box">🤫</span>
+                    <div class="checklist-desc">
+                      <span class="checklist-name">레이더망 회피 3분 멍때리기</span>
+                      <span class="checklist-detail">탕비실/탈의실 구석 투명인간 멘탈 지키기 완수?</span>
+                    </div>
+                  </div>
+                  <div class="checkbox-visual">✓</div>
+                </div>
+                <!-- 5. Rant post-shift -->
+                <div class="checklist-item" data-type="rant">
+                  <div class="checklist-item-left">
+                    <span class="checklist-icon-box">🗣️</span>
+                    <div class="checklist-desc">
+                      <span class="checklist-name">퇴근길 동기와의 분노 배출</span>
+                      <span class="checklist-detail">퇴근 즉시 실습 서러움을 10분 이상 스팀 폭풍 수다 완수?</span>
+                    </div>
+                  </div>
+                  <div class="checkbox-visual">✓</div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Self-Prescription Card -->
+            <div class="prescription-card">
+              <h3 class="checklist-title">📝 오늘의 자가 처방 조제기</h3>
+              
+              <div class="presc-form-group">
+                <div class="presc-label">
+                  <span>오늘 나의 피로/스트레스 지수</span>
+                  <span class="slider-value-badge" id="stress-val">5</span>
+                </div>
+                <div class="slider-container">
+                  <span>1</span>
+                  <input type="range" id="stress-slider" min="1" max="10" value="5" class="range-slider">
+                  <span>10</span>
+                </div>
+              </div>
+              
+              <div class="presc-form-group">
+                <label class="generator-label" for="presc-journal">오늘 실습/공부 중 가장 힘들었던 일</label>
+                <textarea id="presc-journal" class="presc-input" rows="2" placeholder="예: 오늘 의용 질문 받았는데 꿀 먹은 벙어리 됨.. 😭"></textarea>
+              </div>
+              
+              <button class="presc-btn" id="presc-btn">📋 자가 위로 처방전 인쇄</button>
+              
+              <!-- Printable Receipt Slip animation wrapper -->
+              <div class="printed-prescription-container" id="printed-prescription">
+                <div class="receipt-slip">
+                  <div class="receipt-header">
+                    <div class="receipt-logo">🏥</div>
+                    <div class="receipt-title">SELF-CARE Rx REPORT</div>
+                    <div class="receipt-meta">
+                      진단 기관: 널스아지트 힐링 클리닉<br>
+                      발행 시각: <span id="res-time">2026.05.21 13:46</span>
+                    </div>
+                  </div>
+                  <div class="receipt-body">
+                    <div class="receipt-row">
+                      <span>환자 분류:</span>
+                      <strong>지친 간호학생 요정</strong>
+                    </div>
+                    <div class="receipt-row">
+                      <span>스트레스 지수:</span>
+                      <span class="receipt-val-highlight"><span id="res-stress-level">5</span> / 10</span>
+                    </div>
+                    <div class="receipt-row">
+                      <span>주요 피로 원인:</span>
+                    </div>
+                    <div id="res-journal-text" style="font-style: italic; color:#555; padding-left: 10px;">"내용"</div>
+                    
+                    <div class="receipt-rx-label">Rx Prescription:</div>
+                    <div class="receipt-prescription-text" id="res-presc-rx">
+                      처방 내용 대기 중...
+                    </div>
+                  </div>
+                  <div class="receipt-footer">
+                    * 위 처방은 당신의 행복을 위해 강력히 권장됩니다. *
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </section>
+      
+      <!-- ================= TAB 2: MEME LAB ================= -->
+      <section class="tab-view" id="meme-view">
+        <div class="view-header">
+          <h2 class="view-title">🗂️ 간호 밈 연구소</h2>
+          <p class="view-desc">간호학생들의 뼈 때리는 상황별 유머 짤을 실시간 검색하거나 직접 구워보세요.</p>
+        </div>
+        
+        <div class="meme-lab-layout">
+          <!-- Sub tab selection bar -->
+          <div class="meme-tabs-container">
+            <button class="meme-tab-btn active" data-subtab="archive">밈 보관소 (Search)</button>
+            <button class="meme-tab-btn" data-subtab="generator">나만의 짤 메이커 (Maker)</button>
+          </div>
+          
+          <!-- Subtab 1: Archive search & filtering -->
+          <div class="meme-tab-content active" id="archive-content">
+            <div class="meme-search-box">
+              <span class="meme-search-icon">🔍</span>
+              <input type="text" id="meme-search-input" class="meme-search-input" placeholder="제목이나 태그 입력 (예: 실습, 교수님, 과제...)">
+            </div>
+            
+            <div class="meme-tag-container" id="meme-tag-container">
+              <!-- JS will inject filters -->
+            </div>
+            
+            <div class="meme-grid" id="meme-grid">
+              <!-- JS will inject matching meme cards -->
+            </div>
+          </div>
+          
+          <!-- Subtab 2: Canvas Meme Generator -->
+          <div class="meme-tab-content" id="generator-content">
+            <div class="meme-generator-container">
+              <!-- Canvas Display -->
+              <div class="meme-generator-left">
+                <div class="meme-canvas-wrapper">
+                  <canvas id="meme-generator-canvas" class="meme-canvas" width="450" height="450"></canvas>
+                </div>
+              </div>
+              
+              <!-- Form controls -->
+              <div class="meme-generator-right">
+                <div class="template-selector-box">
+                  <span class="generator-label">1. 배경 템플릿 선택</span>
+                  <div class="template-grid" id="template-grid">
+                    <!-- JS thumbnails -->
+                  </div>
+                </div>
+                
+                <div class="generator-input-box">
+                  <span class="generator-label">2. 문구 커스텀</span>
+                  <div class="generator-form-group">
+                    <label class="generator-label" for="meme-gen-top">상단 텍스트</label>
+                    <input type="text" id="meme-gen-top" class="generator-input" placeholder="수간호사님과 마주쳤을 때" value="">
+                  </div>
+                  <div class="generator-form-group">
+                    <label class="generator-label" for="meme-gen-bottom">하단 텍스트</label>
+                    <input type="text" id="meme-gen-bottom" class="generator-input" placeholder="조용히 화장실 구석으로 도망" value="">
+                  </div>
+                  
+                  <button class="presc-btn" id="meme-gen-download-btn" style="margin-top: 1rem;">💾 완성된 짤 다운로드</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- ================= TAB 3: EKG VITAL READER ================= -->
+      <section class="tab-view" id="ekg-view">
+        <div class="view-header">
+          <h2 class="view-title">📊 EKG 바이탈 점괘</h2>
+          <p class="view-desc">환자 감시 장치에 손가락을 대어 오늘의 바이탈 상태와 웃음 유발 포춘 운세를 측정해보세요.</p>
+        </div>
+        
+        <div class="ekg-layout">
+          <!-- Monitor Console -->
+          <div class="ekg-console-card">
+            <div class="ekg-monitor-screen">
+              <div class="ekg-grid-lines"></div>
+              <canvas id="ekg-canvas" class="ekg-canvas"></canvas>
+              
+              <!-- Vital status panel overlay -->
+              <div class="monitor-vitals-overlay">
+                <div class="vital-readout">
+                  <span class="vital-num-label">HR / MIN</span>
+                  <span class="vital-num" id="bpm-value">--</span>
+                </div>
+              </div>
+              
+              <div class="ekg-status-text" id="ekg-status-text">MONITOR STANDBY</div>
+            </div>
+            
+            <!-- Scan trigger pad -->
+            <div class="ekg-scanner-area">
+              <button class="scanner-pad-btn" id="scanner-pad-btn">👆</button>
+              <div class="scanner-pad-label" id="scanner-pad-label">
+                지문 센서를 꾹 누르고 측정을 시작하세요
+              </div>
+            </div>
+          </div>
+          
+          <!-- Diagnostics Printout -->
+          <div class="ekg-result-side">
+            <div class="ekg-result-card" id="ekg-result-card">
+              <!-- Placeholder screen prior to scanning -->
+              <div id="ekg-instructions">
+                <div class="ekg-placeholder-icon">📈</div>
+                <h3 class="ekg-instruction-title">심전도 센서 실시간 정밀 진단</h3>
+                <p class="ekg-instruction-text">
+                  왼쪽 검은색 콘솔패드를 마우스로 **꾹 누르고 있으면** 환자 모니터가 심장 박동을 그리며 측정을 시작합니다. (중간에 떼면 중단됩니다)
+                </p>
+              </div>
+              
+              <!-- Printed diagnosed report slip -->
+              <div class="medical-report-slip" id="ekg-report-slip" style="display: none;">
+                <div class="medical-report-header">
+                  <div class="medical-report-title">
+                    <span>VITAL SIGN DIAGNOSIS REPORT</span>
+                    <span class="medical-report-stamp">진단필</span>
+                  </div>
+                  <div class="medical-report-meta">
+                    관리번호: RX-EKG-${Math.floor(Math.random()*90000+10000)}<br>
+                    진단시각: <span id="rep-time">2026.05.21</span>
+                  </div>
+                </div>
+                <div class="medical-report-body">
+                  <div class="report-detail-row">
+                    <span>측정 심전도 리듬:</span>
+                    <span class="report-rhythm-badge normal" id="rep-rhythm-badge">Normal Sinus</span>
+                  </div>
+                  <div class="report-detail-row">
+                    <span>진단 심박수 (HR):</span>
+                    <span id="rep-bpm" style="font-weight: 700;">--</span>
+                  </div>
+                  
+                  <div class="rx-prescription-box" style="margin-top: 1rem;">
+                    <div class="rx-prescription-title">오늘의 정신 처방 (Rx)</div>
+                    <div class="rx-prescription-desc" id="rep-rx">처방 대기 중</div>
+                  </div>
+                  
+                  <div style="margin-top: 0.5rem;">
+                    <strong>상태 한줄 평:</strong>
+                    <p id="rep-desc" style="color: #666; font-size: 0.8rem; margin-top: 0.25rem;">내용</p>
+                  </div>
+                </div>
+                <div class="medical-report-footer">
+                  * 널스아지트 힐링 연구소 *
+                </div>
+                
+                <button class="report-reset-btn" id="report-reset-btn">🔄 다시 측정하기</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- ================= TAB 4: BAMBOO FOREST ================= -->
+      <section class="tab-view" id="bamboo-view">
+        <div class="view-header">
+          <h2 class="view-title">💬 익명 대나무숲</h2>
+          <p class="view-desc">실습 중 억울했던 썰, 태움 경험, 시험 하소연 등 쌓여있는 감정을 익명으로 쏟아내세요.</p>
+        </div>
+        
+        <div class="bamboo-layout">
+          <!-- Submission Post Panel -->
+          <div class="bamboo-post-card">
+            <h3 class="checklist-title">💌 사연 투고 우체통</h3>
+            
+            <div class="bamboo-input-group">
+              <label class="bamboo-label" for="bamboo-username">익명 닉네임 (미지정시 자동)</label>
+              <input type="text" id="bamboo-username" class="bamboo-input" placeholder="예: 행복한오프구걸러">
+            </div>
+            
+            <div class="bamboo-input-group">
+              <label class="bamboo-label">상황 분류 태그</label>
+              <div class="bamboo-tag-select-container">
+                <button class="bamboo-tag-choice selected" data-tag="#실습생">#실습생</button>
+                <button class="bamboo-tag-choice" data-tag="#시험기간">#시험기간</button>
+                <button class="bamboo-tag-choice" data-tag="#과제폭탄">#과제폭탄</button>
+                <button class="bamboo-tag-choice" data-tag="#국시생">#국시생</button>
+              </div>
+            </div>
+            
+            <div class="bamboo-input-group">
+              <label class="bamboo-label" for="bamboo-content">사연 내용</label>
+              <textarea id="bamboo-content" class="bamboo-input bamboo-textarea" placeholder="선생님한테 한 소리 듣고 화장실 구석에서 훌쩍인 썰 등 자유롭게 털어놓아 봐요..."></textarea>
+            </div>
+            
+            <button class="bamboo-submit-btn" id="bamboo-submit-btn">🌿 대나무숲 전송하기</button>
+          </div>
+          
+          <!-- Sticky note list Feed -->
+          <div class="bamboo-feed-side">
+            <h3 class="checklist-title" style="margin-bottom: 0.5rem;">🎋 실습생 대나무숲 사연판</h3>
+            <div class="bamboo-board-container" id="bamboo-board-container">
+              <!-- JS post rendering -->
+            </div>
+          </div>
+        </div>
+      </section>
+      
+    </main>
+  </div>
+  
+  <script src="app.js"></script>
+</body>
+</html>
